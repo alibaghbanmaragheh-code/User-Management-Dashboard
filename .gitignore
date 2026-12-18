@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+*.local
+*.log
+node_modules/

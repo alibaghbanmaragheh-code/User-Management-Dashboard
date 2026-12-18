@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/authstyle.css">
+    <title>Athuntication</title>
+</head>
+<body>
+    <div class="card_container" id="cardauth">
+        <div class="card_inner">
+            <form class="signup_form" id="signupForm">
+                <h1>please sign up</h1>
+                <div class="input_group"><input class="auth_input" id="name" placeholder="name">
+                <small class="error_message"></small></div>
+
+                <div class="input_group"><input class="auth_input" id='lastname' placeholder="lastname">
+                <small class="error_message"></small></div>
+
+                <div class="input_group"><input class="auth_input" type="email" id="email" placeholder="email">
+                <small class="error_message"></small></div>
+
+                <div class="input_group"><input class="auth_input" type="password" id="password" placeholder="password">
+                <small class="error_message"></small></div>
+
+                <div class="input_group"><input class="auth_input" type="password" id="confirmPassword" placeholder="confirm password">
+                <small class="error_message"></small></div>
+
+                <button type="submit" class="auth_btn">Create Account</button>
+                <button type="button" class="switch_login">have already account?</button>
+            </form>
+            <form class="login_form" id="loginForm">
+                <h1>please login</h1>
+                <div class="input_group">
+                    <input class="auth_input" type="email" id="email_log" placeholder="email">
+                <small class="error_message"></small>
+                </div>
+
+                <div class="input_group">
+                     <div class="password_wrapper">
+        <input
+            class="auth_input"
+            type="password"
+            id="password_log"
+            placeholder="password"
+        >
+        <button type="button" class="toggle_password">
+
+        </button>
+    </div>
+    <small class="error_message"></small>
+                </div>
+                <div class="auth_wrapper">
+                    <button type="submit" class="auth_btn">login</button>
+                    <label class="remember_label">
+        <input type="checkbox" class="remember_me" id="rememberMe">
+        Remember me
+    </label>
+                </div>
+
+                <button type="button" class="switch_signup">Don't have an account? Sign Up</button>
+                <button type="" class="forget_btn">forget password</button>
+            </form>
+        </div>
+    </div>
+    <script src="/js/signup.js"></script>
+</body>
+</html>

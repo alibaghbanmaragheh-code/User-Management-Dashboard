@@ -1,0 +1,255 @@
+﻿.card_container {
+    perspective: 1000px;
+    position: relative;
+    z-index: 1;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #020805;
+    overflow: hidden;
+    display: flex;
+    vertical-align: middle;
+    align-items: center;
+    justify-content: center;
+}
+
+body::before {
+    content:
+    "01010101 10101010 01010101 11001010 01010110 10101010 01010101 11010101\A"
+    "10101010 01010101 11010101 01010110 10101010 01010101 11001010 01010101\A"
+    "01010110 10101010 01010101 11010101 01010101 10101010 11001010 01010110\A"
+    "11001010 01010101 10101010 01010110 01010101 11010101 10101010 01010101\A"
+    "01010101 11001010 10101010 01010101 01010110 10101010 11010101 01010101\A"
+    "10101010 01010101 01010110 11010101 01010101 10101010 01010110 11001010\A"
+    "01010110 10101010 11001010 01010101 10101010 01010110 01010101 11010101\A"
+    "11010101 01010101 10101010 01010110 01010101 11001010 10101010 01010101\A"
+    "01010101 10101010 01010110 11001010 10101010 01010101 11010101 01010110\A"
+    "01010101 10101010 01010110 11001010 10101010 01010101 11010101 01010110\A"
+    "01010101 10101010 01010110 11001010 10101010 01010101 11010101 01010110\A"
+    "01010101 10101010 01010110 11001010 10101010 01010101 11010101 01010110\A"
+    "01010101 10101010 01010110 11001010 10101010 01010101 11010101 01010110\A"
+    "01010101 10101010 01010110 11001010 10101010 01010101 11010101 01010110\A"
+    "01010101 10101010 01010110 11001010 10101010 01010101 11010101 01010110\A"
+    "01010101 10101010 01010110 11001010 10101010 01010101 11010101 01010110\A"
+    "01010101 10101010 01010110 11001010 10101010 01010101 11010101 01010110\A"
+    "01010101 10101010 01010110 11001010 10101010 01010101 11010101 01010110\A"
+    "01010101 10101010 01010110 11001010 10101010 01010101 11010101 01010110\A"
+    "01010101 10101010 01010110 11001010 10101010 01010101 11010101 01010110\A"
+    "01010101 10101010 01010110 11001010 10101010 01010101 11010101 01010110\A"
+    "01010101 10101010 01010110 11001010 10101010 01010101 11010101 01010110\A"
+    "01010101 10101010 01010110 11001010 10101010 01010101 11010101 01010110\A"
+    "01010101 10101010 01010110 11001010 10101010 01010101 11010101 01010110\A"
+    "01010101 10101010 01010110 11001010 10101010 01010101 11010101 01010110\A"
+    "01010101 10101010 01010110 11001010";
+    position: fixed;
+    inset: 0;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    font-family: monospace;
+    font-size: 22px;
+    line-height: 2.5;
+    letter-spacing: 5px;
+
+    color: #00ff66;
+    opacity: 0.3;
+    text-shadow: 0 0 8px #00ff66;
+
+    overflow-wrap: anywhere;
+    word-break: break-all;
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+.card_inner {
+    position: relative;
+    width: 600px;
+    height: 600px;
+    transform-style: preserve-3d;
+    transition: transform 0.8s ease-in-out;
+    will-change: transform;
+
+}
+
+.card_container.flipped .card_inner {
+    transform: rotateY(180deg);
+}
+
+.signup_form,
+.login_form {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 2px solid rgba(255, 255, 255, 0.562);
+    background: rgba(255, 255, 255, 0.185);
+    border-radius: 50%;
+}
+
+.login_form {
+    transform: rotateY(180deg);
+}
+.login_form h1{
+    color: #fdfdfd;
+}
+.signup_form h1{
+    color: #ffffff;
+}
+.auth_input{
+    width: 350px;
+    height: 20px;
+    font-size: 20px;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.473);
+    border: 2px solid rgb(255, 255, 255);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.301);
+   border-radius: 40px;
+   padding: 10px;
+}
+.auth_btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.auth_btn.loading {
+    box-shadow: 0 0 15px #00ff66;
+}
+.auth_input.error {
+    border: 2px solid #ff4545;
+    box-shadow: 0 0 8px rgba(255, 69, 69, 0.5);
+}
+.auth_input::placeholder{
+    color: rgba(0, 0, 0, 0.74);
+}
+.auth_input:active{
+    border: 1px solid rgb(4, 62, 250);
+    border-color: blue;
+}
+.auth_btn {
+    width: 140px;
+    height: 42px;
+
+    border: 1px solid rgba(0, 255, 100, 0.7);
+    border-radius: 25px;
+
+    background: rgba(0, 255, 100, 0.12);
+    color: #00ff66;
+
+    font-size: 15px;
+    font-weight: bold;
+    font-family: monospace;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.auth_btn:hover {
+    background: #00ff66;
+    color: #020805;
+    box-shadow: 0 0 15px #00ff66;
+    transform: translateY(-2px);
+}
+.switch_login{
+    cursor: pointer;
+    background-color: #02080500;
+    border: none;
+    font-size: 20px;
+    color: #ffffff;
+    font-weight: bold;
+}
+.switch_signup{
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #fdfdfd;
+    font-weight: bold;
+}
+.input_group{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+}
+.error_message {
+    color: #ff4545;
+    font-size: 15px;
+    min-height: 12px;
+    margin-top: 0px;
+    text-align: left;
+}
+.password_wrapper {
+    position: relative;
+    width: 350px;
+}
+
+.password_wrapper .auth_input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.toggle_password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #00ff66;
+    cursor: pointer;
+}
+#email_log,
+#password_log {
+    height: 44px !important;
+    box-sizing: border-box !important;
+    padding: 10px !important;
+}
+.forget_btn{
+    background: none;
+    font-size: 13px;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+.auth_wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+}
+
+.remember_label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #fafafa;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.remember_me {
+    width: 16px;
+    height: 16px;
+    accent-color: #00ff66;
+    cursor: pointer;
+}
